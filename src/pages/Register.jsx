@@ -1,12 +1,17 @@
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import PasswordField from "./PasswordField";
 import "./Auth.css";
 
-function Register() {
+function Register({ role = "STUDENT" }) {
+  const isAdmin = role === "ADMIN";
+  const roleLabel = isAdmin ? "Admin" : "Student";
   const [form, setForm] = useState({
     name: "",
     email: "",
-    password: ""
+    password: "",
+    inviteCode: ""
   });
 
   const [message, setMessage] = useState("");
@@ -24,16 +29,21 @@ function Register() {
 
     try {
       const response = await fetch(
-        "/api/users/register",
+        isAdmin ? "/api/users/register/admin" : "/api/users/register",
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json"
           },
-          body: JSON.stringify({
-            ...form,
-            role: "STUDENT"
-          })
+          body: JSON.stringify(
+            isAdmin
+              ? form
+              : {
+                  name: form.name,
+                  email: form.email,
+                  password: form.password
+                }
+          )
         }
       );
 
@@ -51,8 +61,12 @@ function Register() {
         throw new Error(errorMessage);
       }
 
-      setMessage(typeof data === "string" ? data : "Registration successful.");
-      setForm({ name: "", email: "", password: "" });
+      setMessage(
+        typeof data === "string"
+          ? data
+          : `${roleLabel} registration successful. You can now log in.`
+      );
+      setForm({ name: "", email: "", password: "", inviteCode: "" });
     } catch (error) {
       setMessage(error.message || "Unable to connect to server");
     }
@@ -61,8 +75,8 @@ function Register() {
   return (
     <div className="auth-container">
       <form className="auth-card" onSubmit={handleSubmit}>
-        <h2>Create Account</h2>
-        <p>Register for the Online Examination System</p>
+      <h2>{roleLabel} Registration</h2>
+      <p>Create a {roleLabel.toLowerCase()} account for the Online Examination System</p>
 
         <input
           name="name"
@@ -81,18 +95,35 @@ function Register() {
           required
         />
 
-        <input
+        <PasswordField
+          id="register-password"
           name="password"
-          type="password"
-          placeholder="Password"
           value={form.password}
           onChange={handleChange}
-          required
+          autoComplete="new-password"
         />
+
+        {isAdmin && (
+          <input
+            name="inviteCode"
+            type="password"
+            placeholder="Admin invite code"
+            value={form.inviteCode}
+            onChange={handleChange}
+            autoComplete="off"
+            required
+          />
+        )}
 
         <button type="submit">Register</button>
 
         {message && <p role="status">{message}</p>}
+        <p className="auth-switch-link">
+          Already registered?{" "}
+          <Link to={isAdmin ? "/admin/login" : "/student/login"}>
+            {roleLabel} login
+          </Link>
+        </p>
       </form>
     </div>
   );

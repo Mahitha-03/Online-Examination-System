@@ -5,7 +5,9 @@ import com.example.online_examination.entity.User;
 
 public interface UserService {
 
-    User registerUser(User user);
+    User registerStudent(User user);
+
+    User registerAdmin(User user);
 
     User loginUser(String email, String password);
 }

@@ -185,6 +185,10 @@ Replace `YOUR_USERNAME` and `YOUR_PASSWORD` with your MySQL credentials.
 
 **Security note:** Do not commit real database passwords or other secrets to GitHub.
 
+### Admin Registration
+
+Admin registration requires the `ADMIN_REGISTRATION_CODE` environment variable on the backend. Set it to a private invite code in your local environment or deployment settings; do not commit the code to the repository. Enter that code on the Admin Register page.
+
 ## ▶️ How to Run the Project
 
 ### 1. Start the Backend

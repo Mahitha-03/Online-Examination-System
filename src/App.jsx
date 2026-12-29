@@ -16,6 +16,7 @@ import Exams from "./pages/Exam";
 import Questions from "./pages/Questions";
 import MyResults from "./pages/MyResults";
 import AdminDashboard from "./pages/AdminDashboard";
+import Home from "./pages/Home";
 
 import "./App.css";
 
@@ -42,7 +43,8 @@ function AppContent() {
   };
 
   const isAdmin =
-    loggedInUser?.role?.toUpperCase() === "ADMIN";
+    loggedInUser?.role?.trim().toUpperCase() === "ADMIN";
+  const dashboardPath = isAdmin ? "/admin" : "/exams";
 
   return (
     <div className="app">
@@ -51,10 +53,7 @@ function AppContent() {
 
         <div className="nav-links">
           {!loggedInUser ? (
-            <>
-              <Link to="/register">Register</Link>
-              <Link to="/login">Login</Link>
-            </>
+            <Link to="/">Home</Link>
           ) : (
             <>
               <span>
@@ -84,31 +83,60 @@ function AppContent() {
         <Route
           path="/"
           element={
-            <Navigate
-              to={loggedInUser ? "/exams" : "/login"}
-              replace
-            />
+            loggedInUser ? <Navigate to={dashboardPath} replace /> : <Home />
           }
         />
 
         <Route
           path="/register"
+          element={<Navigate to="/student/register" replace />}
+        />
+
+        <Route
+          path="/login"
+          element={<Navigate to="/student/login" replace />}
+        />
+
+        <Route
+          path="/student/register"
           element={
             loggedInUser ? (
-              <Navigate to="/exams" replace />
+              <Navigate to={dashboardPath} replace />
             ) : (
-              <Register />
+              <Register role="STUDENT" />
             )
           }
         />
 
         <Route
-          path="/login"
+          path="/student/login"
           element={
             loggedInUser ? (
-              <Navigate to="/exams" replace />
+              <Navigate to={dashboardPath} replace />
             ) : (
-              <Login onLogin={handleLogin} />
+              <Login onLogin={handleLogin} role="STUDENT" />
+            )
+          }
+        />
+
+        <Route
+          path="/admin/register"
+          element={
+            loggedInUser ? (
+              <Navigate to={dashboardPath} replace />
+            ) : (
+              <Register role="ADMIN" />
+            )
+          }
+        />
+
+        <Route
+          path="/admin/login"
+          element={
+            loggedInUser ? (
+              <Navigate to={dashboardPath} replace />
+            ) : (
+              <Login onLogin={handleLogin} role="ADMIN" />
             )
           }
         />

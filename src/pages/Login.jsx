@@ -1,9 +1,12 @@
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import PasswordField from "./PasswordField";
 import "./Auth.css";
 
-function Login({ onLogin }) {
+function Login({ onLogin, role = "STUDENT" }) {
+  const isAdmin = role === "ADMIN";
+  const roleLabel = isAdmin ? "Admin" : "Student";
   const [form, setForm] = useState({
     email: "",
     password: ""
@@ -53,13 +56,19 @@ function Login({ onLogin }) {
         throw new Error("Invalid login response");
       }
 
+      if (data.role?.trim().toUpperCase() !== role) {
+        throw new Error(
+          `This account is not registered for ${roleLabel.toLowerCase()} login.`
+        );
+      }
+
       // Save logged-in user's details
       localStorage.setItem("loggedInUser", JSON.stringify(data));
 
       // Update navigation in App.jsx
       onLogin(data);
 
-      navigate("/exams");
+      navigate(isAdmin ? "/admin" : "/exams");
     } catch (error) {
       setMessage(error.message || "Unable to connect to server");
     }
@@ -68,8 +77,8 @@ function Login({ onLogin }) {
   return (
     <div className="auth-container">
       <form className="auth-card" onSubmit={handleSubmit}>
-        <h2>Welcome Back</h2>
-        <p>Login to your Online Examination System</p>
+        <h2>{roleLabel} Login</h2>
+        <p>Sign in to the {roleLabel.toLowerCase()} account</p>
 
         <input
           name="email"
@@ -80,18 +89,23 @@ function Login({ onLogin }) {
           required
         />
 
-        <input
+        <PasswordField
+          id="login-password"
           name="password"
-          type="password"
-          placeholder="Password"
           value={form.password}
           onChange={handleChange}
-          required
+          autoComplete="current-password"
         />
 
         <button type="submit">Login</button>
 
         {message && <p role="status">{message}</p>}
+        <p className="auth-switch-link">
+          No {roleLabel.toLowerCase()} account?{" "}
+          <Link to={isAdmin ? "/admin/register" : "/student/register"}>
+            Register here
+          </Link>
+        </p>
       </form>
     </div>
   );

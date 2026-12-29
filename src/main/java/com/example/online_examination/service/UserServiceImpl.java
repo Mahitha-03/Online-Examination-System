@@ -18,8 +18,16 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User registerUser(User user) {
+    public User registerStudent(User user) {
+        return saveUserWithRole(user, "STUDENT");
+    }
 
+    @Override
+    public User registerAdmin(User user) {
+        return saveUserWithRole(user, "ADMIN");
+    }
+
+    private User saveUserWithRole(User user, String role) {
         if (userRepository.existsByEmail(user.getEmail())) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
@@ -27,10 +35,7 @@ public class UserServiceImpl implements UserService {
             );
         }
 
-        if (user.getRole() == null || user.getRole().isBlank()) {
-            user.setRole("STUDENT");
-        }
-
+        user.setRole(role);
         return userRepository.save(user);
     }
 

@@ -31,6 +31,49 @@
   border-radius: 6px;
 }
 
+.auth-password-field {
+  position: relative;
+  margin-top: 14px;
+}
+
+.auth-password-field input {
+  margin-top: 0;
+  padding-right: 48px;
+}
+
+.auth-card .auth-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: auto;
+  margin: 0;
+  padding: 6px;
+  transform: translateY(-50%);
+  background: transparent;
+  color: #64748b;
+}
+
+.auth-card .auth-password-toggle:hover {
+  background: transparent;
+  color: #1d4ed8;
+}
+
+.auth-password-toggle svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.auth-switch-link a {
+  color: #2563eb;
+  font-weight: 600;
+}
+
 .auth-card button {
   width: 100%;
   margin-top: 20px;

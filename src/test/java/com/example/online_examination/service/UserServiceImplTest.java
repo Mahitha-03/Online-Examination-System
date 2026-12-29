@@ -2,6 +2,7 @@ package com.example.online_examination.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
@@ -25,16 +26,42 @@ class UserServiceImplTest {
     private UserServiceImpl userService;
 
     @Test
-    void registerUserReturnsConflictWhenEmailIsAlreadyRegistered() {
+    void registerStudentReturnsConflictWhenEmailIsAlreadyRegistered() {
         User user = new User("Student", "student@example.com", "password", "STUDENT");
         when(userRepository.existsByEmail(user.getEmail())).thenReturn(true);
 
         ResponseStatusException exception = assertThrows(
                 ResponseStatusException.class,
-                () -> userService.registerUser(user)
+                () -> userService.registerStudent(user)
         );
 
         assertEquals(HttpStatus.CONFLICT, exception.getStatusCode());
         assertEquals("Email is already registered", exception.getReason());
+    }
+
+    @Test
+    void registerStudentCannotAssignAdminRoleFromRequest() {
+        User user = new User("Student", "student@example.com", "password", "ADMIN");
+        when(userRepository.existsByEmail(user.getEmail())).thenReturn(false);
+        when(userRepository.save(any(User.class))).thenAnswer(
+                invocation -> invocation.getArgument(0)
+        );
+
+        User savedUser = userService.registerStudent(user);
+
+        assertEquals("STUDENT", savedUser.getRole());
+    }
+
+    @Test
+    void registerAdminAssignsAdminRole() {
+        User user = new User("Admin", "admin@example.com", "password", "STUDENT");
+        when(userRepository.existsByEmail(user.getEmail())).thenReturn(false);
+        when(userRepository.save(any(User.class))).thenAnswer(
+                invocation -> invocation.getArgument(0)
+        );
+
+        User savedUser = userService.registerAdmin(user);
+
+        assertEquals("ADMIN", savedUser.getRole());
     }
 }
