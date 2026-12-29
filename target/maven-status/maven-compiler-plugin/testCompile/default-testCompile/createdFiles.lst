@@ -1,0 +1,3 @@
+com\example\online_examination\controller\UserControllerTest.class
+com\example\online_examination\service\ExamResultServiceTest.class
+com\example\online_examination\service\UserServiceImplTest.class

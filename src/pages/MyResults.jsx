@@ -31,7 +31,7 @@ function MyResults() {
       return;
     }
 
-    fetch(`http://localhost:5555/api/my-results/${user.id}`)
+    fetch(`/api/my-results/${user.id}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to load your exam results.");

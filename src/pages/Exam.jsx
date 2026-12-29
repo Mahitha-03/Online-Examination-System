@@ -7,7 +7,7 @@ function Exams() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:5555/api/exams")
+    fetch("/api/exams")
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch exams");

@@ -21,7 +21,7 @@ function Questions() {
     setLoading(true);
     setError("");
 
-    fetch(`http://localhost:5555/api/questions/exam/${examId}`)
+    fetch(`/api/questions/exam/${examId}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to load questions.");

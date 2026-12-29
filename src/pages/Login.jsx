@@ -24,16 +24,16 @@ function Login({ onLogin }) {
     setMessage("");
 
     try {
-      const response = await fetch(
-        "http://localhost:5555/api/users/login",
+    const response = await fetch(
+        "/api/users/login",
         {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(form)
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(form)
         }
-      );
+    );
 
       const responseText = await response.text();
       let data = responseText;

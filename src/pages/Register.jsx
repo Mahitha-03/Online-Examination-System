@@ -24,7 +24,7 @@ function Register() {
 
     try {
       const response = await fetch(
-        "http://localhost:5555/api/users/register",
+        "/api/users/register",
         {
           method: "POST",
           headers: {
