@@ -2,7 +2,6 @@ package com.example.online_examination.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
@@ -27,7 +26,7 @@ class UserControllerTest {
         User user = new User("Student", "student@example.com", "secret", "STUDENT");
         user.setId(7L);
         when(userService.loginUser("student@example.com", "secret")).thenReturn(user);
-        UserController controller = new UserController(userService, "invite");
+        UserController controller = new UserController(userService);
 
         ResponseEntity<?> response = controller.loginUser(user);
 
@@ -48,7 +47,7 @@ class UserControllerTest {
         when(userService.registerStudent(any(User.class))).thenAnswer(
                 invocation -> invocation.getArgument(0)
         );
-        UserController controller = new UserController(userService, "invite");
+        UserController controller = new UserController(userService);
 
         controller.registerStudent(
                 new UserController.RegistrationRequest(
@@ -64,39 +63,18 @@ class UserControllerTest {
     }
 
     @Test
-    void adminRegistrationRequiresTheConfiguredInviteCode() {
-        UserService userService = mock(UserService.class);
-        UserController controller = new UserController(userService, "expected");
-
-        ResponseStatusException exception = assertThrows(
-                ResponseStatusException.class,
-                () -> controller.registerAdmin(
-                        new UserController.AdminRegistrationRequest(
-                                "Admin",
-                                "admin@example.com",
-                                "password",
-                                "wrong"
-                        )
-                )
-        );
-
-        assertEquals(HttpStatus.FORBIDDEN, exception.getStatusCode());
-    }
-
-    @Test
-    void adminRegistrationCreatesAdminWhenInviteCodeMatches() {
+    void adminRegistrationCreatesAdminWithoutInviteCode() {
         UserService userService = mock(UserService.class);
         when(userService.registerAdmin(any(User.class))).thenAnswer(
                 invocation -> invocation.getArgument(0)
         );
-        UserController controller = new UserController(userService, "expected");
+        UserController controller = new UserController(userService);
 
         controller.registerAdmin(
                 new UserController.AdminRegistrationRequest(
                         "Admin",
                         "admin@example.com",
-                        "password",
-                        "expected"
+                        "password"
                 )
         );
 

@@ -187,7 +187,7 @@ Replace `YOUR_USERNAME` and `YOUR_PASSWORD` with your MySQL credentials.
 
 ### Admin Registration
 
-Admin registration requires the `ADMIN_REGISTRATION_CODE` environment variable on the backend. Set it to a private invite code in your local environment or deployment settings; do not commit the code to the repository. Enter that code on the Admin Register page.
+Admin registration is open: anyone can create an administrator account. Do not expose this setup publicly unless that behavior is intended.
 
 ## ▶️ How to Run the Project
 

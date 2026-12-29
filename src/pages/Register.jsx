@@ -10,8 +10,7 @@ function Register({ role = "STUDENT" }) {
   const [form, setForm] = useState({
     name: "",
     email: "",
-    password: "",
-    inviteCode: ""
+    password: ""
   });
 
   const [message, setMessage] = useState("");
@@ -35,15 +34,7 @@ function Register({ role = "STUDENT" }) {
           headers: {
             "Content-Type": "application/json"
           },
-          body: JSON.stringify(
-            isAdmin
-              ? form
-              : {
-                  name: form.name,
-                  email: form.email,
-                  password: form.password
-                }
-          )
+          body: JSON.stringify(form)
         }
       );
 
@@ -66,7 +57,7 @@ function Register({ role = "STUDENT" }) {
           ? data
           : `${roleLabel} registration successful. You can now log in.`
       );
-      setForm({ name: "", email: "", password: "", inviteCode: "" });
+      setForm({ name: "", email: "", password: "" });
     } catch (error) {
       setMessage(error.message || "Unable to connect to server");
     }
@@ -102,18 +93,6 @@ function Register({ role = "STUDENT" }) {
           onChange={handleChange}
           autoComplete="new-password"
         />
-
-        {isAdmin && (
-          <input
-            name="inviteCode"
-            type="password"
-            placeholder="Admin invite code"
-            value={form.inviteCode}
-            onChange={handleChange}
-            autoComplete="off"
-            required
-          />
-        )}
 
         <button type="submit">Register</button>
 

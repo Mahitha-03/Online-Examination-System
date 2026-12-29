@@ -67,7 +67,6 @@ function Home() {
               </Link>
             </p>
           </div>
-          <small>Admin registration requires an invite code.</small>
         </article>
       </section>
     </main>
