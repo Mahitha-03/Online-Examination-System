@@ -37,7 +37,15 @@ public class UserController {
         );
 
         return ResponseEntity.ok(
-                "Login successful. Welcome, " + loggedInUser.getName()
+                new LoginResponse(
+                        loggedInUser.getId(),
+                        loggedInUser.getName(),
+                        loggedInUser.getEmail(),
+                        loggedInUser.getRole()
+                )
         );
+    }
+
+    public record LoginResponse(Long id, String name, String email, String role) {
     }
 }

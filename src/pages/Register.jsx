@@ -37,13 +37,21 @@ function Register() {
         }
       );
 
-      const data = await response.text();
-
-      if (!response.ok) {
-        throw new Error(data || "Registration failed");
+      const responseText = await response.text();
+      let data = responseText;
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        // Successful responses are plain text; keep them as-is.
       }
 
-      setMessage(data);
+      if (!response.ok) {
+        const errorMessage =
+          typeof data === "string" ? data : data.message || "Registration failed";
+        throw new Error(errorMessage);
+      }
+
+      setMessage(typeof data === "string" ? data : "Registration successful.");
       setForm({ name: "", email: "", password: "" });
     } catch (error) {
       setMessage(error.message || "Unable to connect to server");
@@ -84,7 +92,7 @@ function Register() {
 
         <button type="submit">Register</button>
 
-        {message && <p>{message}</p>}
+        {message && <p role="status">{message}</p>}
       </form>
     </div>
   );

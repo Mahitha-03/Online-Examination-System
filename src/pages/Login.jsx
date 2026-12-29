@@ -35,10 +35,22 @@ function Login({ onLogin }) {
         }
       );
 
-      const data = await response.json();
+      const responseText = await response.text();
+      let data = responseText;
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        // Non-JSON responses remain available as plain text errors.
+      }
 
       if (!response.ok) {
-        throw new Error(data.message || "Login failed");
+        const errorMessage =
+          typeof data === "string" ? data : data.message || "Login failed";
+        throw new Error(errorMessage);
+      }
+
+      if (typeof data !== "object" || data === null) {
+        throw new Error("Invalid login response");
       }
 
       // Save logged-in user's details
@@ -79,7 +91,7 @@ function Login({ onLogin }) {
 
         <button type="submit">Login</button>
 
-        {message && <p>{message}</p>}
+        {message && <p role="status">{message}</p>}
       </form>
     </div>
   );

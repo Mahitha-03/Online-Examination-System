@@ -77,12 +77,19 @@ function Questions() {
         }
       );
 
-      if (!response.ok) {
-        const message = await response.text();
-        throw new Error(message || "Failed to submit the exam.");
+      const responseText = await response.text();
+      let data = responseText;
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        // Keep plain-text server errors readable.
       }
 
-      const data = await response.json();
+      if (!response.ok) {
+        const message =
+          typeof data === "string" ? data : data.message || "Failed to submit the exam.";
+        throw new Error(message);
+      }
 
       setResult(data);
       setSubmitted(true);
