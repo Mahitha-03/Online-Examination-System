@@ -8,6 +8,7 @@ public class SpaController {
 
     @GetMapping({
         "/",
+        "/home",
         "/login",
         "/register",
         "/exams",
